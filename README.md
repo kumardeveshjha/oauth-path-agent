@@ -86,17 +86,17 @@ Zendesk, Calendly, Figma, Intercom, Dropbox, Discord and Microsoft Entra ID were
 
 | Guide | Claim checked | Source opened | Result |
 |---|---|---|---|
-| Shopify | Custom apps require an IP allowlist for installation on stores outside the developer's organization from November 20, 2026 (S1) | Shopify app distribution documentation | Confirmed |
-| Shopify | Custom distribution is limited to one store or one Shopify Plus organization, requires no review, and does not support the Billing API (S4) | Shopify app distribution documentation | Incorrect — claim rejected |
-| Shopify | Unlisted apps installed by multiple merchants still require public distribution and review (S3) | Shopify distribution documentation | Confirmed |
-| Shopify | Public distribution requires review, supports the Billing API, and the distribution choice cannot be changed (S5) | Shopify app distribution documentation | Incorrect — public distribution registration involves a one-time payment |
-| GitHub | OAuth apps should be used when enterprise-level resources are needed (G4) | GitHub differences between GitHub Apps and OAuth Apps | Confirmed |
-| GitHub | GitHub Marketplace listing requirements (G5) | GitHub Marketplace documentation | Confirmed |
-| X | Monthly post-read cap is 3 million on the pricing page and 2 million on the API introduction page (X1) | X API pricing and introduction documentation | Incorrect — claim rejected |
-| X | Creating a post costs $0.015 per request, or $0.200 with a URL (X2) | X API pricing documentation | Confirmed |
-| X | A credit balance can go slightly negative (X4) | X API pricing documentation | Confirmed |
-| X | X API uses pay-per-use pricing, with credits purchased upfront and no subscription (X5) | X API pricing documentation | Confirmed |
-| Zoom | Insufficient test plan information is a common app rejection reason (Z5) | Zoom common rejection issues documentation | Confirmed |]
+| Shopify | Custom apps require an IP allowlist for installation on stores outside the developer's organization from November 20, 2026  | Shopify app distribution documentation | Confirmed |
+| Shopify | Custom distribution is limited to one store or one Shopify Plus organization, requires no review, and does not support the Billing API  | Shopify app distribution documentation | Incorrect — claim rejected |
+| Shopify | Unlisted apps installed by multiple merchants still require public distribution and review  | Shopify distribution documentation | Confirmed |
+| Shopify | Public distribution requires review, supports the Billing API, and the distribution choice cannot be changed  | Shopify app distribution documentation | Incorrect — public distribution registration involves a one-time payment |
+| GitHub | OAuth apps should be used when enterprise-level resources are needed  | GitHub differences between GitHub Apps and OAuth Apps | Confirmed |
+| GitHub | GitHub Marketplace listing requirements  | GitHub Marketplace documentation | Confirmed |
+| X | Monthly post-read cap is 3 million on the pricing page and 2 million on the API introduction page  | X API pricing and introduction documentation | Incorrect — claim rejected |
+| X | Creating a post costs $0.015 per request, or $0.200 with a URL  | X API pricing documentation | Confirmed |
+| X | A credit balance can go slightly negative  | X API pricing documentation | Confirmed |
+| X | X API uses pay-per-use pricing, with credits purchased upfront and no subscription  | X API pricing documentation | Confirmed |
+| Zoom | Insufficient test plan information is a common app rejection reason  | Zoom common rejection issues documentation | Confirmed |]
 
 Earlier library research (2026-12-05) for Zoom, HubSpot, Meta, Shopify and X was done through search excerpts, not full-page reads. Items worth noting: Meta's Tech Provider verification is described as retired by a newer Meta post than older pages; Shopify custom apps can no longer be created in the store admin per current docs; X's monthly post-read cap differs between its pricing page (3 million) and API intro (2 million), so the guide tells the reader to check the console.
 
