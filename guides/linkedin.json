@@ -1,0 +1,175 @@
+{
+  "id": "linkedin",
+  "name": "LinkedIn",
+  "website": "https://developer.linkedin.com",
+  "category": "Social / Sales",
+  "mode": "library",
+  "summary": "Sign-in and posting on behalf of a member are self-serve. Nearly everything else (ads, page management, sales, talent, learning) is partner-gated with a vetting survey and use-case review. Check which product you need before promising a date to anyone.",
+  "difficulty": {
+    "score": 4,
+    "label": "Gated",
+    "why": "Most permissions need explicit approval at LinkedIn's discretion; no published SLA."
+  },
+  "tracks": [
+    {
+      "name": "Open permissions (Sign in, Share on LinkedIn)",
+      "who_it_is_for": "Login with LinkedIn, posting as a member.",
+      "setup_time": "1-2 hours",
+      "approval_wait": "Self-serve: add products from the app's Products tab",
+      "approval_wait_basis": "published",
+      "effort": "Low",
+      "needs_approval": false
+    },
+    {
+      "name": "Marketing / Community Management / Advertising APIs",
+      "who_it_is_for": "Managing pages, reading org posts, ads.",
+      "setup_time": "1-3 days to apply (company page, vetting survey)",
+      "approval_wait": "Not published; survey must be completed within 21 days of being triggered",
+      "approval_wait_basis": "unknown",
+      "effort": "High: company vetting, use-case review, tiered access (Development then Standard).",
+      "needs_approval": true,
+      "limits_until_approved": "Development tier has limited capabilities (for Ads, Standard is needed to create ads for more than 5 ad accounts)."
+    },
+    {
+      "name": "Sales Navigator / Talent / Learning partner programs",
+      "who_it_is_for": "CRM, ATS and learning integrations.",
+      "setup_time": "Partner application",
+      "approval_wait": "Not published",
+      "approval_wait_basis": "unknown",
+      "effort": "High: partner programs, separate forms per business line.",
+      "needs_approval": true
+    }
+  ],
+  "requirements": [
+    "A LinkedIn Developer Portal app associated with a LinkedIn company page.",
+    "For gated products: a vetting survey about your company and use case, completed on your registered business email.",
+    "Community Management API: must be the only product on the developer app.",
+    "Use case must fit the supported solutions (e.g. not enhancing sign-in, collecting/storing member data or displaying social feeds for the Marketing Developer Platform)."
+  ],
+  "steps": [
+    {
+      "title": "List exactly which permissions your feature needs",
+      "who": "agent",
+      "detail": "Agent maps features to permissions (e.g. w_member_social, r_organization_social) and tells you which are open and which are gated.",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "title": "Create the app in the Developer Portal and link a company page",
+      "who": "human",
+      "detail": "Requires a LinkedIn login and a page admin to verify the association."
+    },
+    {
+      "title": "Add open products from the Products tab",
+      "who": "either",
+      "detail": "Sign in with LinkedIn (OpenID Connect) and Share on LinkedIn are self-service."
+    },
+    {
+      "title": "Request gated products and complete the vetting survey within 21 days",
+      "who": "human",
+      "detail": "Agent drafts survey answers and a use-case description; a company representative submits.",
+      "track": "Marketing / Community Management / Advertising APIs",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide"
+    },
+    {
+      "title": "After Development tier approval, request Standard tier",
+      "who": "human",
+      "detail": "Use the app ID in the access form to skip repeated questions.",
+      "track": "Marketing / Community Management / Advertising APIs"
+    },
+    {
+      "title": "If denied, appeal or reapply",
+      "who": "human",
+      "detail": "Identity vetting denials go through the vetting appeal form; if the survey was not completed, a Reapply option appears in the portal."
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Community Management API button is greyed out",
+      "what_to_do": "The app already has other products or pending requests. Create a new developer app tied to the same company page and request it there alone."
+    },
+    {
+      "issue": "403 Forbidden",
+      "what_to_do": "Check the product shows Approved, the access token includes the needed scopes, and the token has not expired."
+    },
+    {
+      "issue": "Survey expired",
+      "what_to_do": "Use Reapply in the Developer Portal."
+    }
+  ],
+  "agent_can": [
+    "Map features to open vs gated permissions",
+    "Draft the vetting survey answers and use-case narrative",
+    "Implement and test the OAuth flow with open scopes",
+    "Diagnose 403s from scopes/token/product status"
+  ],
+  "human_must": [
+    "Associate a company page and verify identity",
+    "Submit the survey and partner applications",
+    "Appeal denials"
+  ],
+  "claims": [
+    {
+      "text": "Open permissions are the only ones available to all developers without special approval; most others require explicit approval.",
+      "status": "verified",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "text": "Vetting survey must be completed within 21 days of being triggered.",
+      "status": "verified",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide"
+    },
+    {
+      "text": "Community Management API must be the only product on its developer application.",
+      "status": "verified",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide"
+    },
+    {
+      "text": "Compliance integration permissions are closed to new requests.",
+      "status": "verified",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "text": "Approval timelines for gated products.",
+      "status": "unverified",
+      "note": "Docs say only 'in a timely manner'; no number found."
+    },
+    {
+      "text": "Composio catalog lists LinkedIn (LINKEDIN) under managed OAuth; LinkedIn Ads is bring your own.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Getting access to LinkedIn APIs",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "title": "LinkedIn API partner support guide",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-04",
+    "tested": [
+      "Read the access matrix and partner support guide, including the survey deadline and greyed-out button FAQ.",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [
+      "First-pass assumption was one approval path for 'LinkedIn API'. It is per business line, with different programs and tiers."
+    ],
+    "unverified": [
+      "Approval turnaround.",
+      "No developer app was created (needs a LinkedIn account and company page)."
+    ]
+  },
+  "composio": {
+    "managed_oauth": "yes",
+    "note": "Composio lists a managed OAuth app for LinkedIn (LINKEDIN), so you may not need to register your own app to start. Register your own to show your app name on the consent screen, request custom scopes, or get a separate rate-limit quota; the managed app shares provider rate limits. LinkedIn Ads (LINKEDIN_ADS) is a separate toolkit and is bring your own.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  }
+}

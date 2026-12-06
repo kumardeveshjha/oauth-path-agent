@@ -1,0 +1,191 @@
+{
+  "id": "meta",
+  "name": "Meta (Facebook / Instagram / WhatsApp)",
+  "website": "https://developers.facebook.com",
+  "category": "Social / Messaging",
+  "summary": "Building for your own business is easy: standard access needs no App Review. Serving other businesses needs Advanced Access, which means App Review and Business Verification. Meta retired the separate Tech Provider access verification in October 2026, but Business Verification is still required. Meta publishes some turnaround figures for specific products; for general app review there is no firm one.",
+  "difficulty": {
+    "score": 4,
+    "label": "Hard",
+    "why": "Advanced permissions need Business Verification (legal documents) plus a permission-by-permission App Review with screencasts and data-handling answers."
+  },
+  "tracks": [
+    {
+      "name": "Own business only (Standard Access)",
+      "who_it_is_for": "Agents that act only on assets you own or manage.",
+      "setup_time": "1-2 hours",
+      "approval_wait": "No App Review required",
+      "approval_wait_basis": "published",
+      "effort": "Low-Medium.",
+      "needs_approval": false,
+      "limits_until_approved": "Works only for people with a role on the app or assets you own."
+    },
+    {
+      "name": "Serving other businesses or users (Advanced Access)",
+      "who_it_is_for": "Multi-tenant agents where your customers connect their own accounts.",
+      "setup_time": "1-3 weeks: Business Verification documents, privacy and data-deletion URLs, screencasts, reviewer instructions",
+      "approval_wait": "Not published for general App Review. WhatsApp's partner docs say about 24 hours on average; Meta's community shows verification steps running past posted SLAs.",
+      "approval_wait_basis": "estimate",
+      "effort": "High: Business Verification, per-permission justification, working reviewer access.",
+      "needs_approval": true,
+      "limits_until_approved": "Non-role users cannot grant advanced permissions."
+    }
+  ],
+  "requirements": [
+    "A Meta developer account and a Business app.",
+    "A Meta Business portfolio; Business Verification for any Advanced Access request.",
+    "Only the permissions your feature truly needs.",
+    "Privacy policy URL, data deletion instructions, and reviewer instructions with test access.",
+    "Screencasts showing each permission in use."
+  ],
+  "steps": [
+    {
+      "title": "Create a Business app and pick the login type",
+      "who": "human",
+      "detail": "Instagram Login or Facebook Login changes which permissions you can request.",
+      "source": "https://developers.facebook.com/documentation/instagram-platform/app-review"
+    },
+    {
+      "title": "List the minimum permissions per feature",
+      "who": "agent",
+      "detail": "Agent maps each feature to the smallest permission set. Unneeded permissions are a common rejection cause.",
+      "source": "https://developers.facebook.com/docs/permissions"
+    },
+    {
+      "title": "Build and test with role users on Standard Access",
+      "who": "agent",
+      "detail": "Business apps get Standard Access automatically, so you can test end to end before review.",
+      "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md"
+    },
+    {
+      "title": "Complete Business Verification",
+      "who": "human",
+      "detail": "Upload legal business documents. This cannot be delegated.",
+      "source": "https://developers.facebook.com/docs/permissions",
+      "track": "Advanced Access"
+    },
+    {
+      "title": "Record screencasts and write reviewer instructions",
+      "who": "either",
+      "detail": "Agent writes the script and instructions; you record and supply a test login.",
+      "track": "Advanced Access"
+    },
+    {
+      "title": "Submit to App Review and answer follow-ups",
+      "who": "human",
+      "detail": "Request Advanced Access under App Review > Permissions and Features.",
+      "source": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+      "track": "Advanced Access"
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Business Verification is stuck or rejected",
+      "what_to_do": "Check that legal name, address and documents match exactly, then use Meta's business support channels. The community has reports of verification steps exceeding stated SLAs."
+    },
+    {
+      "issue": "Reviewers cannot reproduce your flow",
+      "what_to_do": "Give working test credentials, step-by-step instructions, and a screencast per permission."
+    },
+    {
+      "issue": "Old guides tell you to complete Tech Provider access verification",
+      "what_to_do": "That requirement was retired on Oct 9, 2026. Business Verification and App Review still apply."
+    }
+  ],
+  "agent_can": [
+    "Map features to minimum permissions",
+    "Write reviewer instructions and screencast scripts",
+    "Build and test on Standard Access with role users"
+  ],
+  "human_must": [
+    "Business Verification with legal documents",
+    "Record screencasts and provide a test account",
+    "Submit App Review and respond to reviewer feedback"
+  ],
+  "composio": {
+    "managed_oauth": "yes",
+    "note": "Composio lists a managed OAuth app for Facebook (FACEBOOK), Instagram (INSTAGRAM), WhatsApp (WHATSAPP) and Meta Ads (METAADS), so you may not need to register your own app to start. Register your own to show your app name on the consent screen, request custom scopes, or get a separate rate-limit quota; the managed app shares provider rate limits.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  },
+  "claims": [
+    {
+      "text": "Business apps are automatically approved for Standard Access; Advanced Access is requested through App Review.",
+      "status": "verified",
+      "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md"
+    },
+    {
+      "text": "For Instagram, an app serving only a business you own needs no App Review; a Tech Provider serving multiple businesses needs Advanced Access and App Review.",
+      "status": "verified",
+      "source": "https://developers.facebook.com/documentation/instagram-platform/app-review"
+    },
+    {
+      "text": "Business Verification is required for all apps requesting Advanced Access.",
+      "status": "verified",
+      "source": "https://developers.facebook.com/docs/permissions"
+    },
+    {
+      "text": "Selecting unneeded permissions is a common reason for rejection.",
+      "status": "verified",
+      "source": "https://developers.facebook.com/docs/permissions"
+    },
+    {
+      "text": "Meta retired Access Verification for Tech Provider apps on Oct 9, 2026; Business Verification and App Review are still required.",
+      "status": "verified",
+      "source": "https://developers.facebook.com/blog/post/2026/10/09/retiring-access-verification-for-tech-provider-apps/"
+    },
+    {
+      "text": "WhatsApp's partner docs state an average app review turnaround of about 24 hours.",
+      "status": "partial",
+      "source": "https://developers.secure.facebook.com/docs/whatsapp/embedded-signup/app-review",
+      "note": "Specific to WhatsApp embedded signup, on a mirror domain, and an average. Do not generalize to other Meta products."
+    },
+    {
+      "text": "General App Review duration across Meta products.",
+      "status": "unverified",
+      "note": "No official figure found."
+    },
+    {
+      "text": "Composio catalog lists Facebook, Instagram, WhatsApp and Meta Ads under managed OAuth.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Instagram Platform: App Review",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/app-review"
+    },
+    {
+      "title": "Permissions reference",
+      "url": "https://developers.facebook.com/docs/permissions"
+    },
+    {
+      "title": "Retiring Access Verification for Tech Provider apps",
+      "url": "https://developers.facebook.com/blog/post/2026/10/09/retiring-access-verification-for-tech-provider-apps/"
+    },
+    {
+      "title": "WhatsApp: App Review for solution providers",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-05",
+    "tested": [
+      "Read Meta's Instagram app review, permissions reference, WhatsApp partner review page and the Oct 2026 access-verification blog post.",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [
+      "Older docs and blog posts still describe Tech Provider access verification as required. A Meta post dated Oct 9, 2026 says it is retired; the guide follows the newer post."
+    ],
+    "unverified": [
+      "General App Review duration.",
+      "How long Business Verification takes.",
+      "No Meta app was created (needs an account and business documents)."
+    ]
+  },
+  "mode": "library"
+}

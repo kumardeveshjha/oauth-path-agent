@@ -1,0 +1,192 @@
+{
+  "id": "zoom",
+  "name": "Zoom",
+  "website": "https://developers.zoom.us",
+  "category": "Meetings / Communication",
+  "summary": "Building and testing a Zoom OAuth app is self-serve. Sharing it with customers outside your account means Marketplace review: a completeness and branding check, then a security review that includes your technical design and the scopes you ask for. Zoom publishes no review duration, and developers on its forum were still reporting weeks-long waits in late 2026.",
+  "difficulty": {
+    "score": 3,
+    "label": "Moderate",
+    "why": "No fee or gate to build, but public distribution needs a real review with security questions, a test plan and reviewer-ready test accounts."
+  },
+  "tracks": [
+    {
+      "name": "Private / beta (your own account or named testers)",
+      "who_it_is_for": "Internal tools and early testing.",
+      "setup_time": "30-60 minutes",
+      "approval_wait": "No review for private and beta apps",
+      "approval_wait_basis": "published",
+      "effort": "Low: create a General (OAuth) app, set redirect URL, add scopes.",
+      "needs_approval": false,
+      "limits_until_approved": "Not discoverable on the Marketplace; sharing is limited to your account or people you give the authorization URL to."
+    },
+    {
+      "name": "Public or unlisted (customers outside your account)",
+      "who_it_is_for": "Agents whose users connect their own Zoom accounts.",
+      "setup_time": "2-5 days preparing (listing, technical design section, privacy and support URLs, test plan, test account)",
+      "approval_wait": "Zoom publishes no duration. Forum threads from Oct-Nov 2026 describe reviews pending for a week or more.",
+      "approval_wait_basis": "estimate",
+      "effort": "Medium-High: security questionnaire, minimum scopes, domain validation, responding to review notes.",
+      "needs_approval": true,
+      "limits_until_approved": "Production credentials exist, but the app cannot be installed by external users until approved."
+    }
+  ],
+  "requirements": [
+    "A Zoom account that can access Zoom for developers (Marketplace developer role).",
+    "OAuth redirect URL(s) and a verified domain for production.",
+    "Technical design information: stack, architecture, data handling.",
+    "A test plan and working test credentials for the Zoom review team.",
+    "Live support URL, privacy policy and terms for published apps."
+  ],
+  "steps": [
+    {
+      "title": "Create a General (OAuth) app in the Zoom Marketplace",
+      "who": "human",
+      "detail": "Sign in with your Zoom account and use Develop > Build App. Login and account ownership stay with you.",
+      "source": "https://developers.zoom.us/docs/phone/create-app/"
+    },
+    {
+      "title": "Set redirect URL and choose minimum scopes",
+      "who": "agent",
+      "detail": "Agent proposes the smallest scope list for your feature set. Reviewers can ask you to drop unused scopes.",
+      "source": "https://us01developers.zoom.us/docs/distribute/app-review-process/",
+      "track": "Public or unlisted"
+    },
+    {
+      "title": "Implement and test the OAuth flow with development credentials",
+      "who": "agent",
+      "detail": "Authorization code flow, token refresh, and revocation handling. Use development credentials until you are ready to publish."
+    },
+    {
+      "title": "Complete the Technical Design section and listing",
+      "who": "either",
+      "detail": "Agent drafts architecture and data-handling answers from your code; you confirm they are true.",
+      "source": "https://us01developers.zoom.us/docs/distribute/app-review-process/",
+      "track": "Public or unlisted"
+    },
+    {
+      "title": "Write the test plan and set up a reviewer account",
+      "who": "either",
+      "detail": "Agent drafts step-by-step instructions; you provide credentials. Thin test plans are a listed reason for rejection.",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues/",
+      "track": "Public or unlisted"
+    },
+    {
+      "title": "Submit, accept the Marketplace Development Agreement, answer review notes",
+      "who": "human",
+      "detail": "Legal acceptance and submission are yours. Review feedback arrives as review notes you must respond to.",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/",
+      "track": "Public or unlisted"
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Review sits in 'pending' with no updates",
+      "what_to_do": "Check review notes first, then post in the Zoom developer forum's submission category with your app ID and submission date. Other developers did this in late 2026."
+    },
+    {
+      "issue": "Rejected for scopes or an insufficient test plan",
+      "what_to_do": "Remove unused scopes, expand the test plan with explicit login and click-by-click steps, and resubmit."
+    },
+    {
+      "issue": "Domain or branding validation fails",
+      "what_to_do": "Re-check domain ownership and Zoom's branding rules in the app review guidelines before resubmitting."
+    }
+  ],
+  "agent_can": [
+    "Pick minimal scopes and write the OAuth flow",
+    "Draft the technical design answers and test plan",
+    "Check listing copy against Zoom's published rejection reasons"
+  ],
+  "human_must": [
+    "Create the app under your Zoom developer account",
+    "Provide test credentials and accept the Marketplace agreement",
+    "Submit and respond to the review team"
+  ],
+  "composio": {
+    "managed_oauth": "yes",
+    "note": "Composio lists a managed OAuth app for Zoom (ZOOM), so you may not need to register your own app to start. Register your own to show your app name on the consent screen, request custom scopes, or get a separate rate-limit quota; the managed app shares provider rate limits. Zoom Team Chat (ZOOM_CHAT) is a separate toolkit and is bring your own.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  },
+  "claims": [
+    {
+      "text": "Public and unlisted apps go through a dedicated review; private and beta apps do not require review.",
+      "status": "verified",
+      "source": "https://godevelopers.zoom.us/docs/distribute/app-review-process/"
+    },
+    {
+      "text": "The security review includes the technical design and an OAuth scope evaluation that checks only the minimum scopes are requested.",
+      "status": "verified",
+      "source": "https://us01developers.zoom.us/docs/distribute/app-review-process/"
+    },
+    {
+      "text": "Insufficient test plan information is a common rejection reason.",
+      "status": "verified",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues/"
+    },
+    {
+      "text": "External Zoom users can install a published app only after it passes review.",
+      "status": "verified",
+      "source": "https://developers.zoom.us/docs/build-flow/publish/"
+    },
+    {
+      "text": "Review feedback is delivered through review notes you must respond to.",
+      "status": "verified",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+    },
+    {
+      "text": "Review duration for public apps.",
+      "status": "partial",
+      "source": "https://devforum.zoom.us/c/marketplace/submission/40.md?page=1",
+      "note": "No official figure found. Forum posts from Oct-Nov 2026 report reviews pending over a week. An old forum answer says 'a couple of days'. Treat as an estimate."
+    },
+    {
+      "text": "Composio catalog lists Zoom (ZOOM) under managed OAuth; Zoom Team Chat is bring your own.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "App review process",
+      "url": "https://us01developers.zoom.us/docs/distribute/app-review-process/"
+    },
+    {
+      "title": "Common reasons for rejection",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues/"
+    },
+    {
+      "title": "Submit apps for review",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+    },
+    {
+      "title": "Publish (build flow)",
+      "url": "https://developers.zoom.us/docs/build-flow/publish/"
+    },
+    {
+      "title": "Zoom developer forum: App Submission",
+      "url": "https://devforum.zoom.us/c/marketplace/submission/40.md?page=1"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-05",
+    "tested": [
+      "Read Zoom's review process, submission, rejection-reasons and publish pages via search excerpts.",
+      "Read recent forum threads for real-world review waits.",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [
+      "An older forum answer says review takes a couple of days. Current threads contradict it, so the guide does not repeat it as a timeline."
+    ],
+    "unverified": [
+      "Exact review duration.",
+      "Whether every scope triggers the same security test depth.",
+      "No Zoom app was registered (needs an account)."
+    ]
+  },
+  "mode": "library"
+}

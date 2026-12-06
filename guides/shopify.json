@@ -1,0 +1,180 @@
+{
+  "id": "shopify",
+  "name": "Shopify",
+  "website": "https://shopify.dev",
+  "category": "E-commerce",
+  "summary": "The key decision is custom vs public distribution, and it cannot be changed later. Custom distribution needs no review but works for one store or one Plus organization. Anything meant for many merchants, even if you never list it in the App Store, needs public distribution and Shopify's app review. From Nov 20, 2026, custom apps also need an IP allowlist before installing on stores outside your organization.",
+  "difficulty": {
+    "score": 3,
+    "label": "Moderate",
+    "why": "Easy to start, but the irreversible distribution choice and mandatory review for multi-merchant apps catch people out."
+  },
+  "tracks": [
+    {
+      "name": "Custom distribution (one store or one Plus organization)",
+      "who_it_is_for": "Agency or single-merchant integrations.",
+      "setup_time": "1-2 hours",
+      "approval_wait": "No app review",
+      "approval_wait_basis": "published",
+      "effort": "Low-Medium: generate an install link per store; IP allowlist now required outside your own organization.",
+      "needs_approval": false,
+      "limits_until_approved": "One store, or stores in the same Plus organization. No Billing API."
+    },
+    {
+      "name": "Public distribution (Shopify App Store, including unlisted)",
+      "who_it_is_for": "Agents serving many merchants.",
+      "setup_time": "1-3 weeks (listing, requirements checklist, data sync)",
+      "approval_wait": "Not published. Review is mandatory; no duration found.",
+      "approval_wait_basis": "unknown",
+      "effort": "High: App Store registration with a one-time fee, requirements checklist, required data syncing.",
+      "needs_approval": true,
+      "limits_until_approved": "Cannot be installed on multiple merchants' stores until approved."
+    }
+  ],
+  "requirements": [
+    "A Shopify Partner organization.",
+    "Distribution method chosen up front; it cannot be changed after selection.",
+    "For public: Shopify App Store registration (one-time fee) and the app requirements checklist.",
+    "Embedded apps use token exchange; non-embedded public apps use the authorization code grant."
+  ],
+  "steps": [
+    {
+      "title": "Decide custom vs public distribution",
+      "who": "either",
+      "detail": "Agent maps your customer model to the right option; you make the call because it is permanent.",
+      "source": "https://shopify.dev/apps/distribution"
+    },
+    {
+      "title": "Create the app in a Partner organization",
+      "who": "human",
+      "detail": "Sign in and create the app. Admin-created custom apps can no longer be made.",
+      "source": "https://shopify.dev/docs/apps/distribution/select-distribution-method"
+    },
+    {
+      "title": "Implement the auth method that matches your app type",
+      "who": "agent",
+      "detail": "Token exchange for embedded apps; authorization code grant otherwise. Agent writes and tests it on a development store.",
+      "source": "https://shopify.dev/apps/distribution"
+    },
+    {
+      "title": "Custom path: generate an install link and set up the IP allowlist",
+      "who": "human",
+      "detail": "Enter the store's myshopify.com domain, generate the link, send it to the store owner.",
+      "source": "https://shopify.dev/apps/distribution/select-distribution-method",
+      "track": "Custom distribution"
+    },
+    {
+      "title": "Public path: work through the requirements checklist and listing",
+      "who": "either",
+      "detail": "Agent audits against the checklist and drafts listing copy; you pay the registration fee and submit.",
+      "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+      "track": "Public distribution"
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Unlisted app shows 'needs review' when a second merchant installs",
+      "what_to_do": "Multi-merchant installs require public distribution and review even without an App Store listing. Switching to custom works only if you serve one store or one Plus organization."
+    },
+    {
+      "issue": "Chose the wrong distribution method",
+      "what_to_do": "It cannot be changed. Create a new app with the other method and migrate."
+    },
+    {
+      "issue": "Install blocked on a store outside your organization",
+      "what_to_do": "Since Nov 20, 2026 a custom app needs an IP allowlist for that. Set it up before sending the install link."
+    }
+  ],
+  "agent_can": [
+    "Compare distribution options for your customer model",
+    "Implement token exchange or authorization-code flow",
+    "Audit against the requirements checklist"
+  ],
+  "human_must": [
+    "Choose distribution (permanent)",
+    "Pay the App Store registration fee and submit for review",
+    "Send install links and configure the IP allowlist"
+  ],
+  "composio": {
+    "managed_oauth": "no",
+    "note": "Composio lists Shopify (SHOPIFY) as bring your own OAuth app: register an OAuth app with the provider and give Composio its client ID and secret.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  },
+  "claims": [
+    {
+      "text": "Custom distribution installs on one store or stores in one Plus organization, with no app review and no Billing API.",
+      "status": "verified",
+      "source": "https://shopify.dev/apps/launch/distribution/select-distribution-method"
+    },
+    {
+      "text": "Public distribution goes through app review, can use the Billing API, and the distribution method cannot be changed after selection.",
+      "status": "verified",
+      "source": "https://shopify.dev/apps/distribution"
+    },
+    {
+      "text": "Public distribution requires registering for the Shopify App Store, which has a one-time fee.",
+      "status": "verified",
+      "source": "https://shopify.dev/apps/distribution"
+    },
+    {
+      "text": "From Nov 20, 2026, a custom app needs an IP allowlist to install on a store outside your organization.",
+      "status": "verified",
+      "source": "https://shopify.dev/apps/distribution/select-distribution-method"
+    },
+    {
+      "text": "Custom apps can no longer be created in the Shopify admin.",
+      "status": "verified",
+      "source": "https://shopify.dev/docs/apps/distribution/select-distribution-method"
+    },
+    {
+      "text": "An unlisted app that many merchants install still needs public distribution and review.",
+      "status": "partial",
+      "source": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101",
+      "note": "Stated in a community forum reply, not in the docs excerpts read."
+    },
+    {
+      "text": "App review duration.",
+      "status": "unverified",
+      "note": "No official figure found."
+    },
+    {
+      "text": "Composio catalog lists Shopify (SHOPIFY) as bring your own OAuth app.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "App distribution",
+      "url": "https://shopify.dev/apps/distribution"
+    },
+    {
+      "title": "Select a distribution method",
+      "url": "https://shopify.dev/docs/apps/distribution/select-distribution-method"
+    },
+    {
+      "title": "Community: unlisted app review",
+      "url": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-05",
+    "tested": [
+      "Read Shopify's distribution overview and distribution-method pages (search excerpts of the live docs).",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [
+      "Older advice mentions creating custom apps in the store admin. Current docs say that is no longer possible."
+    ],
+    "unverified": [
+      "App review duration.",
+      "Amount of the App Store registration fee (not read).",
+      "No app was created (needs a Partner account)."
+    ]
+  },
+  "mode": "library"
+}

@@ -1,0 +1,218 @@
+{
+  "id": "google-gmail",
+  "name": "Google (Gmail, restricted scopes)",
+  "website": "https://developers.google.com/gmail/api",
+  "category": "Email / Productivity",
+  "mode": "library",
+  "summary": "Creating the OAuth client takes under an hour, but reading user email is a restricted-scope integration. Expect an OAuth verification plus an annual third-party security assessment (CASA) paid to an assessor. Plan for weeks, not days. Sending-only (gmail.send) is much lighter.",
+  "difficulty": {
+    "score": 5,
+    "label": "Gated",
+    "why": "Restricted Gmail scopes require verification and, if data touches your servers, an annual independent security assessment."
+  },
+  "tracks": [
+    {
+      "name": "Internal / Workspace-only",
+      "who_it_is_for": "Tools used only by people in your own Google Workspace domain.",
+      "setup_time": "30-60 minutes",
+      "approval_wait": "None",
+      "approval_wait_basis": "published",
+      "effort": "Low: configure consent screen as Internal.",
+      "needs_approval": false,
+      "limits_until_approved": "Only accounts in your Workspace org. Requires the project to sit in an Organization."
+    },
+    {
+      "name": "Testing (external users)",
+      "who_it_is_for": "Building and demoing with a few named test users.",
+      "setup_time": "1-2 hours",
+      "approval_wait": "None",
+      "approval_wait_basis": "none",
+      "effort": "Low. Add test users in the consent screen.",
+      "needs_approval": false,
+      "limits_until_approved": "Unverified-app warning screen; a lifetime 100 new-user cap on unverified apps using sensitive/restricted scopes."
+    },
+    {
+      "name": "Public: sensitive scopes (e.g. gmail.send)",
+      "who_it_is_for": "Apps that only send mail or use other sensitive scopes.",
+      "setup_time": "1-3 days preparing (domain, privacy policy, demo video)",
+      "approval_wait": "About 10 business days (Google's estimate; includes 2-3 business days brand verification)",
+      "approval_wait_basis": "published",
+      "effort": "Medium: written justification, demo video, privacy policy with Limited Use language.",
+      "needs_approval": true,
+      "limits_until_approved": "100 new-user cap, unverified-app warning."
+    },
+    {
+      "name": "Public: restricted scopes (reading mail)",
+      "who_it_is_for": "Apps that read, search or modify Gmail content.",
+      "setup_time": "1-2 weeks preparing, plus remediation time",
+      "approval_wait": "About 6 weeks (Google's estimate, not guaranteed; varies with your responsiveness)",
+      "approval_wait_basis": "published",
+      "effort": "High: verification, CASA assessment by a third-party assessor, remediation of findings, yearly reassessment.",
+      "needs_approval": true,
+      "limits_until_approved": "100 new-user cap; sign-in can be disabled when the cap is exhausted."
+    }
+  ],
+  "requirements": [
+    "A Google Cloud project; for Internal apps it must belong to a Cloud Organization.",
+    "A verified domain you own, with a public homepage and privacy policy.",
+    "Privacy policy and public disclosure that follow Google API Services User Data Policy, including Limited Use.",
+    "Minimum necessary scopes, declared on the Cloud Console Data Access page.",
+    "For restricted scopes with data on third-party servers: an annual CASA security assessment by a Google-approved assessor (the assessor charges; Google does not).",
+    "A demo video showing the OAuth consent flow and how each scope is used."
+  ],
+  "steps": [
+    {
+      "title": "Decide which scopes you really need",
+      "who": "human",
+      "detail": "This single decision picks your track. gmail.send is sensitive; reading message content is restricted. Request the narrowest scope that supports your feature.",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    },
+    {
+      "title": "Create the Cloud project, enable the Gmail API, configure the consent screen",
+      "who": "either",
+      "detail": "An agent can draft the app name, descriptions and scope justifications and walk the console; you must be signed in as the project owner.",
+      "track": "Testing (external users)"
+    },
+    {
+      "title": "Create the OAuth client (Web application) and add redirect URIs",
+      "who": "either",
+      "detail": "Agent can generate the exact redirect URI list for local and production. Store client ID and secret in your secret manager."
+    },
+    {
+      "title": "Add test users and build the flow against them",
+      "who": "agent",
+      "detail": "Agent can scaffold the authorization-code flow with offline access and token storage, and test against test accounts you supply.",
+      "track": "Testing (external users)"
+    },
+    {
+      "title": "Publish domain, homepage and privacy policy",
+      "who": "human",
+      "detail": "Agent can draft the policy including the Limited Use statement; a person must verify the domain (Search Console) and accept legal responsibility for the text.",
+      "source": "https://support.google.com/cloud/answer/13463817"
+    },
+    {
+      "title": "Record the demo video and submit for verification",
+      "who": "human",
+      "detail": "Agent can write the script and checklist. You record and click Submit for Verification.",
+      "track": "Public: sensitive scopes (e.g. gmail.send)"
+    },
+    {
+      "title": "Respond to reviewer email quickly",
+      "who": "human",
+      "detail": "Reviewers reply by email; delays on your side extend the timeline.",
+      "source": "https://support.google.com/cloud/answer/13463817"
+    },
+    {
+      "title": "Complete the CASA security assessment (restricted scopes only)",
+      "who": "human",
+      "detail": "Engage an authorized assessor, remediate critical/high findings to receive the Letter of Assessment. Budget cost and engineering time; get quotes from several assessors.",
+      "track": "Public: restricted scopes (reading mail)"
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Users hit the unverified-app screen or sign-in is disabled",
+      "what_to_do": "Check the OAuth user cap in the consent screen page. The cap is lifetime and cannot be reset. Make sure the app only requests scopes that were approved."
+    },
+    {
+      "issue": "Verification rejected",
+      "what_to_do": "Fix the policy issue, then re-select scopes and click Submit for Verification again; all materials must be resubmitted."
+    },
+    {
+      "issue": "Using IMAP/SMTP",
+      "what_to_do": "These need the restricted https://mail.google.com/ scope. If you only send mail, migrate to the Gmail API and the sensitive gmail.send scope."
+    },
+    {
+      "issue": "You plan to use mail content with AI",
+      "what_to_do": "Google user data may not be used to train or improve foundational models; only user-directed, personalized features are allowed. Design the data flow before submitting."
+    }
+  ],
+  "agent_can": [
+    "Draft consent-screen copy, scope justifications, privacy policy and demo-video script",
+    "Scaffold and test the OAuth authorization-code flow against test users",
+    "Check your requested scopes against the sensitive/restricted lists and recommend narrower ones",
+    "Prepare the CASA evidence checklist and remediation backlog"
+  ],
+  "human_must": [
+    "Own the Google Cloud project and domain",
+    "Record the demo video and submit for verification",
+    "Reply to Google reviewers",
+    "Hire and pay the CASA assessor and sign off on legal text"
+  ],
+  "claims": [
+    {
+      "text": "Verification estimates: brand 2-3 business days, sensitive scopes 10 business days, restricted scopes 6 weeks; estimates are not guaranteed.",
+      "status": "verified",
+      "source": "https://support.google.com/cloud/answer/13463817"
+    },
+    {
+      "text": "Unverified apps on sensitive/restricted scopes have a lifetime 100 new-user cap that cannot be reset.",
+      "status": "verified",
+      "source": "https://support.google.com/cloud/answer/13463817"
+    },
+    {
+      "text": "Restricted-scope apps accessing data via third-party servers need an annual security assessment by a Google-approved assessor (CASA).",
+      "status": "verified",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    },
+    {
+      "text": "Google does not charge for the assessment; the assessor sets the price.",
+      "status": "verified",
+      "source": "https://support.google.com/cloud/answer/13463817",
+      "note": "Actual cost not published; get quotes."
+    },
+    {
+      "text": "Workspace-owned projects can set the app to Internal to avoid verification.",
+      "status": "verified",
+      "source": "https://support.google.com/cloud/answer/13463817"
+    },
+    {
+      "text": "Real-world timelines frequently exceed the estimates when reviewers request changes.",
+      "status": "unverified",
+      "note": "Common developer experience; no official data."
+    },
+    {
+      "text": "CASA assessor cost range.",
+      "status": "unverified",
+      "note": "Not published by Google; deliberately not stated."
+    },
+    {
+      "text": "Composio catalog lists Gmail (GMAIL) under managed OAuth.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OAuth App Verification FAQ",
+      "url": "https://support.google.com/cloud/answer/13463817"
+    },
+    {
+      "title": "Restricted scope verification",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-04",
+    "tested": [
+      "Fetched and read the full Google verification FAQ page to confirm the timing table, user cap, Internal option, IMAP/SMTP rule, AI/ML limited-use rules and assessment fee statement.",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [
+      "First-pass assumption was that all Gmail access needs the security assessment. The docs say it applies to restricted data accessed from or through a third-party server; and sending-only uses a sensitive (not restricted) scope."
+    ],
+    "unverified": [
+      "No consent screen or verification was submitted (needs a Google account, domain and review).",
+      "Actual assessor pricing and real-world delays."
+    ]
+  },
+  "composio": {
+    "managed_oauth": "yes",
+    "note": "Composio lists a managed OAuth app for Gmail (GMAIL), so you may not need to register your own app to start. Register your own to show your app name on the consent screen, request custom scopes, or get a separate rate-limit quota; the managed app shares provider rate limits. Whether using Composio's app removes Google's own sensitive/restricted-scope verification burden for your product was not verified.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  }
+}

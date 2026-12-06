@@ -1,0 +1,185 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "website": "https://api.slack.com",
+  "category": "Messaging",
+  "mode": "library",
+  "summary": "Creating a Slack app and installing it into your own workspace is quick and instant. Letting other companies install it works via public distribution without a review; the Marketplace listing is a separate, optional review with its own checklist. Marketplace approval is the main source of delay and rate-limit headroom.",
+  "difficulty": {
+    "score": 2,
+    "label": "Easy",
+    "why": "Instant to start; review only matters if you want Marketplace listing or higher rate limits."
+  },
+  "tracks": [
+    {
+      "name": "Build and test (your workspace)",
+      "who_it_is_for": "Prototyping an agent that acts in one Slack workspace.",
+      "setup_time": "30-60 minutes",
+      "approval_wait": "None",
+      "approval_wait_basis": "none",
+      "effort": "Low",
+      "needs_approval": false
+    },
+    {
+      "name": "Distributed to customers (no listing)",
+      "who_it_is_for": "Customers install through your own 'Add to Slack' OAuth link.",
+      "setup_time": "A few hours (enable public distribution, HTTPS redirect URLs)",
+      "approval_wait": "No review required to distribute",
+      "approval_wait_basis": "partial",
+      "effort": "Medium",
+      "needs_approval": false,
+      "limits_until_approved": "Unlisted apps get lower Slack API rate limits than approved apps (exact numbers to be checked on Slack's rate-limit page)."
+    },
+    {
+      "name": "Slack Marketplace listing",
+      "who_it_is_for": "Discovery, approval badge, higher rate limits.",
+      "setup_time": "2-5 days preparing listing, demo video, privacy and support pages",
+      "approval_wait": "Not published by Slack",
+      "approval_wait_basis": "unknown",
+      "effort": "Medium-High: two review stages (preliminary, functional); resubmission resets queue position.",
+      "needs_approval": true,
+      "limits_until_approved": "Published apps are locked: changes to scopes or configuration require resubmission."
+    }
+  ],
+  "requirements": [
+    "A Slack workspace where you can create apps.",
+    "OAuth installation flow using the v2 authorize endpoint; for directory/Marketplace, an install URL that returns an HTTP 302 redirect to slack.com/oauth/v2/authorize.",
+    "For Marketplace: app is fully functional, publicly installable, has in-Slack functionality, a short demo video of install, OAuth, setup, end-to-end use and uninstall.",
+    "Privacy, support and listing materials; verified connecting-user domain for enterprise OAuth connections."
+  ],
+  "steps": [
+    {
+      "title": "Create the app at api.slack.com/apps and choose scopes",
+      "who": "either",
+      "detail": "Agent can propose a minimal bot and user scope set from your feature list; you click Create App in the dashboard."
+    },
+    {
+      "title": "Implement OAuth v2 install flow",
+      "who": "agent",
+      "detail": "Agent can generate the install endpoint, redirect handler, token exchange and per-workspace token storage, then test against your dev workspace."
+    },
+    {
+      "title": "Install to your workspace and run end-to-end tests",
+      "who": "human",
+      "detail": "Workspace admin approval may be needed to install."
+    },
+    {
+      "title": "Enable public distribution",
+      "who": "human",
+      "detail": "Required before others can install it; also a prerequisite for directory submission.",
+      "source": "https://api.slack.com/directory/using"
+    },
+    {
+      "title": "Prepare the Marketplace submission (optional)",
+      "who": "either",
+      "detail": "Agent can draft listing copy, privacy text and a video script; you record and submit from the app's Submit to the Slack Marketplace section.",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "track": "Slack Marketplace listing"
+    },
+    {
+      "title": "Respond to preliminary and functional review feedback",
+      "who": "human",
+      "detail": "Each resubmission resets your queue position, so fix everything flagged before resubmitting.",
+      "track": "Slack Marketplace listing"
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "App is only an MCP server or exports/back-ups message data",
+      "what_to_do": "Slack lists these as unsuitable for the Marketplace. Distribute directly without listing, or add meaningful in-Slack functionality."
+    },
+    {
+      "issue": "Need to change scopes after listing",
+      "what_to_do": "The live version is locked; plan scope changes as a new submission."
+    },
+    {
+      "issue": "Rate limits too low for production",
+      "what_to_do": "Check whether you need Marketplace approval. If using a managed provider, a pre-approved shared app may already have higher limits (e.g. Composio's Standard Slack app)."
+    }
+  ],
+  "agent_can": [
+    "Draft the scope list, listing copy and demo-video script",
+    "Generate and test the OAuth v2 flow in a dev workspace",
+    "Run through the Marketplace checklist and flag gaps before you submit"
+  ],
+  "human_must": [
+    "Create/admin the Slack app and workspace",
+    "Record the demo video and press Submit for review",
+    "Handle review feedback and support obligations"
+  ],
+  "claims": [
+    {
+      "text": "Public distribution must be enabled before submitting to the App Directory/Marketplace.",
+      "status": "verified",
+      "source": "https://api.slack.com/directory/using"
+    },
+    {
+      "text": "Review has two stages: preliminary then functional; resubmission resets queue place.",
+      "status": "verified",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+    },
+    {
+      "text": "A short demo video covering install, OAuth, setup, end-to-end use and uninstall speeds review.",
+      "status": "verified",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+    },
+    {
+      "text": "Apps that only provide an MCP server without in-Slack functionality, or export/back up messages, are unsuitable for the Marketplace.",
+      "status": "verified",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/"
+    },
+    {
+      "text": "Slack approved apps receive higher API rate limits than unapproved ones.",
+      "status": "partial",
+      "source": "https://docs.composio.dev/toolkits/managed-auth",
+      "note": "Stated by Composio; the exact numbers were not checked against Slack's rate-limit page."
+    },
+    {
+      "text": "Marketplace review duration.",
+      "status": "unverified",
+      "note": "No published SLA found in the pages read."
+    },
+    {
+      "text": "Composio catalog lists Slack (SLACK) and Slackbot (SLACKBOT) under managed OAuth.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Slack Marketplace review guide",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+    },
+    {
+      "title": "Submission guidelines and requirements",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/"
+    },
+    {
+      "title": "Distributing in the Slack App Directory",
+      "url": "https://api.slack.com/directory/using"
+    },
+    {
+      "title": "Composio managed OAuth apps (Slack Standard vs Legacy)",
+      "url": "https://docs.composio.dev/toolkits/managed-auth"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-04",
+    "tested": [
+      "Read Slack's review guide, guidelines and directory pages; read Composio's managed-auth page to see how Slack is split into approved Standard vs unapproved Legacy apps."
+    ],
+    "corrected": [
+      "First-pass assumption was that other workspaces cannot install an app without Marketplace approval. Public distribution is separate from listing; review is for listing."
+    ],
+    "unverified": [
+      "Review turnaround time.",
+      "Exact rate-limit numbers for unlisted apps.",
+      "No app was created (needs a Slack account)."
+    ]
+  },
+  "composio": {
+    "managed_oauth": "yes",
+    "note": "Composio lists managed OAuth for Slack (SLACK) and Slackbot (SLACKBOT). Composio provides two managed Slack apps: Standard is approved by Slack and has higher rate limits but does not receive four message triggers; Legacy is not approved and has lower limits. Register your own to show your app name or get a separate rate-limit quota.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  }
+}

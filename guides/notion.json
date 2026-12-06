@@ -1,0 +1,155 @@
+{
+  "id": "notion",
+  "name": "Notion",
+  "website": "https://developers.notion.com",
+  "category": "Productivity / Docs",
+  "mode": "library",
+  "summary": "The easiest of the set: create a public connection in the Developer portal, get a client ID and secret, and any Notion user can authorize it. A security review applies only if you want a Marketplace listing. The one irreversible decision is choosing 'Any workspace' at creation.",
+  "difficulty": {
+    "score": 1,
+    "label": "Easy",
+    "why": "Self-serve OAuth with no approval needed to use it; review is optional."
+  },
+  "tracks": [
+    {
+      "name": "Public connection (unlisted)",
+      "who_it_is_for": "Letting your users connect their own Notion workspaces.",
+      "setup_time": "30-60 minutes",
+      "approval_wait": "None",
+      "approval_wait_basis": "published",
+      "effort": "Low",
+      "needs_approval": false
+    },
+    {
+      "name": "Marketplace listing",
+      "who_it_is_for": "Discovery inside Notion.",
+      "setup_time": "Preparing submission",
+      "approval_wait": "Not published in pages read",
+      "approval_wait_basis": "unknown",
+      "effort": "Medium: Notion security review.",
+      "needs_approval": true
+    }
+  ],
+  "requirements": [
+    "A Notion account and workspace to create the connection.",
+    "Redirect URI(s) for your app.",
+    "Choose 'Any workspace' installation scope when creating the connection (cannot be changed later)."
+  ],
+  "steps": [
+    {
+      "title": "Open the Developer portal, Build > Connections > Create new connection",
+      "who": "human",
+      "detail": "Enter name, development workspace and redirect URIs. Choose Any workspace as installation scope.",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+    },
+    {
+      "title": "Copy client ID and secret from the Configuration tab",
+      "who": "human",
+      "detail": "Keep the secret out of source control."
+    },
+    {
+      "title": "Implement the authorization-code flow",
+      "who": "agent",
+      "detail": "Agent builds the authorize URL (api.notion.com/v1/oauth/authorize), the code-for-token exchange and per-user token storage. Each user in a workspace authorizes individually.",
+      "source": "https://developers.notion.com/guides/authorization/overview"
+    },
+    {
+      "title": "Optionally set a template page and prepare onboarding content",
+      "who": "either",
+      "detail": "Distribution settings accept a public template URL shown in the auth flow."
+    },
+    {
+      "title": "Optionally submit for Marketplace listing",
+      "who": "human",
+      "detail": "Requires Notion's security review.",
+      "track": "Marketplace listing"
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Picked 'select workspaces' and now want a public listing",
+      "what_to_do": "Scope is fixed at creation. Create a new connection with Any workspace."
+    },
+    {
+      "issue": "Users cannot see their pages",
+      "what_to_do": "Public connections use a page picker; users grant access to chosen pages during authorization."
+    }
+  ],
+  "agent_can": [
+    "Implement and test the OAuth flow",
+    "Generate redirect URI lists and token-handling code",
+    "Draft Marketplace submission materials"
+  ],
+  "human_must": [
+    "Create the connection and choose installation scope",
+    "Submit for security review if listing"
+  ],
+  "claims": [
+    {
+      "text": "You can create and use a public connection without listing it; the security review is required for Marketplace listing.",
+      "status": "verified",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+    },
+    {
+      "text": "Installation scope is set at creation and cannot be changed afterward.",
+      "status": "verified",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+    },
+    {
+      "text": "Each user who authorizes receives their own access token scoped to their workspace.",
+      "status": "verified",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+    },
+    {
+      "text": "A third-party doc (n8n) says public integrations need a security review before publishing.",
+      "status": "partial",
+      "note": "This conflicts with Notion's own docs for unlisted use. Notion's docs are treated as correct; the n8n wording likely refers to listing."
+    },
+    {
+      "text": "Marketplace review duration.",
+      "status": "unverified"
+    },
+    {
+      "text": "Composio catalog lists Notion (NOTION) under managed OAuth.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Public integrations overview",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+    },
+    {
+      "title": "Authorization overview",
+      "url": "https://developers.notion.com/guides/authorization/overview"
+    },
+    {
+      "title": "n8n Notion credentials (third party)",
+      "url": "https://docs.n8n.io/credentials/notion/"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-04",
+    "tested": [
+      "Cross-checked Notion's own docs against a third-party summary (n8n) and found a conflict about when security review applies.",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [
+      "The third-party page implied review was needed before any public use. Notion's docs say it is needed only for Marketplace listing."
+    ],
+    "unverified": [
+      "Review turnaround.",
+      "No connection was created (needs a Notion account)."
+    ]
+  },
+  "composio": {
+    "managed_oauth": "yes",
+    "note": "Composio lists a managed OAuth app for Notion (NOTION), so you may not need to register your own app to start. Register your own to show your app name on the consent screen, request custom scopes, or get a separate rate-limit quota; the managed app shares provider rate limits. Notion MCP (NOTION_MCP) is a separate toolkit and is bring your own.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "website": "https://docs.github.com/apps",
+  "category": "Developer tools",
+  "mode": "library",
+  "summary": "No provider review is needed to create either kind of app, so setup is minutes. The real decision is OAuth App vs GitHub App: GitHub recommends GitHub Apps (fine-grained permissions, short-lived tokens). The blocker is customer organizations: owners may need to approve your app.",
+  "difficulty": {
+    "score": 2,
+    "label": "Easy",
+    "why": "Self-serve creation; friction comes from customer org approval policies, not GitHub review."
+  },
+  "tracks": [
+    {
+      "name": "GitHub App (recommended)",
+      "who_it_is_for": "Agents that act on specific repos with granular permissions.",
+      "setup_time": "30-60 minutes",
+      "approval_wait": "No GitHub review; org owner approval if org permissions are requested",
+      "approval_wait_basis": "published",
+      "effort": "Low-Medium: private key, JWT and installation tokens, webhooks.",
+      "needs_approval": false
+    },
+    {
+      "name": "OAuth App",
+      "who_it_is_for": "Acting as the user; needed for enterprise-level resources.",
+      "setup_time": "15-30 minutes",
+      "approval_wait": "None from GitHub; orgs with application policies require an owner to approve",
+      "approval_wait_basis": "published",
+      "effort": "Low",
+      "needs_approval": false,
+      "limits_until_approved": "In orgs with an app policy, access is blocked until an owner approves."
+    }
+  ],
+  "requirements": [
+    "A GitHub account or organization to own the app.",
+    "Callback URL; for GitHub Apps also a webhook URL and a private key kept secret."
+  ],
+  "steps": [
+    {
+      "title": "Choose GitHub App vs OAuth App",
+      "who": "agent",
+      "detail": "GitHub Apps give per-repo, fine-grained permissions and short-lived tokens; use an OAuth App only for needs such as enterprise-level resources.",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+    },
+    {
+      "title": "Register the app in Developer settings",
+      "who": "human",
+      "detail": "Set callback URL, permissions and (GitHub App) webhook."
+    },
+    {
+      "title": "Implement the user authorization flow and token handling",
+      "who": "agent",
+      "detail": "Agent writes and tests the flow, including refresh of user access tokens if enabled."
+    },
+    {
+      "title": "Prepare your customers' org admins",
+      "who": "either",
+      "detail": "Agent drafts an admin-facing note explaining requested permissions; org owners approve installs or OAuth app access."
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Customer org blocks your OAuth App",
+      "what_to_do": "An org owner must approve it where an application policy is active. Prefer a GitHub App, which is not subject to org application policies but needs owner approval when org permissions are requested."
+    },
+    {
+      "issue": "OAuth tokens never expire and act as the user",
+      "what_to_do": "Store securely, support revocation, and request the narrowest scopes; the repo scope is broad."
+    }
+  ],
+  "agent_can": [
+    "Register-ready config, flow implementation and tests",
+    "Draft the org-admin approval note",
+    "Recommend app type"
+  ],
+  "human_must": [
+    "Create the app under the right owner",
+    "Get customer org owners to approve where required"
+  ],
+  "claims": [
+    {
+      "text": "GitHub Apps are generally preferred over OAuth apps.",
+      "status": "verified",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+    },
+    {
+      "text": "With an organization application policy, an owner must approve OAuth app requests; GitHub Apps are not subject to such policies.",
+      "status": "verified",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+    },
+    {
+      "text": "OAuth apps should be used when enterprise-level resources are needed.",
+      "status": "verified",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+    },
+    {
+      "text": "No review is required by GitHub to create or distribute an app.",
+      "status": "unverified",
+      "note": "Not stated on the pages read; Marketplace listing has its own process which was not checked."
+    },
+    {
+      "text": "Composio catalog lists GitHub (GITHUB) under managed OAuth.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Differences between GitHub Apps and OAuth apps",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-04",
+    "tested": [
+      "Read GitHub's comparison page for approval behavior and recommendation.",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [
+      "The question 'how long is approval' is mostly a customer-org question for GitHub, not a provider-review question."
+    ],
+    "unverified": [
+      "GitHub Marketplace listing requirements.",
+      "No app was registered (needs an account)."
+    ]
+  },
+  "composio": {
+    "managed_oauth": "yes",
+    "note": "Composio lists a managed OAuth app for GitHub (GITHUB), so you may not need to register your own app to start. Register your own to show your app name on the consent screen, request custom scopes, or get a separate rate-limit quota; the managed app shares provider rate limits.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  }
+}

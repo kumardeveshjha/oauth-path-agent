@@ -1,0 +1,171 @@
+{
+  "id": "x",
+  "name": "X (Twitter)",
+  "website": "https://docs.x.com",
+  "category": "Social",
+  "summary": "There is no provider approval queue: you sign in to the Developer Console, create an app and get credentials in minutes. The gate is money. The API is pay-per-use with credits bought upfront, so your agent cannot read or post until an account holder funds it. Docs disagree on the monthly post-read cap (2 million vs 3 million), so check the Console before planning volume.",
+  "difficulty": {
+    "score": 2,
+    "label": "Easy",
+    "why": "No review, but payment is needed and costs scale with use."
+  },
+  "tracks": [
+    {
+      "name": "Pay-per-use developer app",
+      "who_it_is_for": "Any agent that reads or posts on behalf of users or its own account.",
+      "setup_time": "15-45 minutes",
+      "approval_wait": "No approval process described in the docs read",
+      "approval_wait_basis": "published",
+      "effort": "Low: create app, set callback URLs and permissions, save credentials, buy credits.",
+      "needs_approval": false,
+      "limits_until_approved": "Requests consume prepaid credits; spending limits can be set."
+    },
+    {
+      "name": "Enterprise",
+      "who_it_is_for": "Very high volume or team management.",
+      "setup_time": "Sales conversation",
+      "approval_wait": "Not published",
+      "approval_wait_basis": "unknown",
+      "effort": "Medium: contract.",
+      "needs_approval": true,
+      "limits_until_approved": "Pay-per-use plans have a monthly post-read cap."
+    }
+  ],
+  "requirements": [
+    "An X account to sign in to console.x.com and accept the Developer Agreement.",
+    "A payment method and prepaid credits.",
+    "Callback URL(s) and permission level configured on the app.",
+    "Secure storage for keys and tokens; they are shown only once."
+  ],
+  "steps": [
+    {
+      "title": "Sign in to the Developer Console and accept the agreement",
+      "who": "human",
+      "detail": "Account login and legal acceptance are yours.",
+      "source": "https://docs.x.com/fundamentals/developer-portal"
+    },
+    {
+      "title": "Create an app and save credentials",
+      "who": "human",
+      "detail": "Keys and tokens are displayed once; regenerating invalidates old ones.",
+      "source": "https://docs.x.com/fundamentals/developer-portal"
+    },
+    {
+      "title": "Buy credits and set a spending limit",
+      "who": "human",
+      "detail": "Payment is yours. Set a per-cycle limit to avoid surprises during development.",
+      "source": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "title": "Configure callback URLs and implement the user auth flow",
+      "who": "agent",
+      "detail": "Agent writes and tests the authorization flow and token storage. Confirm the exact OAuth 2.0 details in X's auth docs."
+    },
+    {
+      "title": "Estimate costs per endpoint",
+      "who": "agent",
+      "detail": "Agent multiplies expected reads and writes by the per-resource and per-request prices shown in the Console.",
+      "source": "https://docs.x.com/x-api/getting-started/pricing"
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Requests fail because the credit balance is empty",
+      "what_to_do": "Top up credits before the balance reaches zero; docs note it can go slightly negative."
+    },
+    {
+      "issue": "Need more than the monthly post-read cap",
+      "what_to_do": "Docs say to move to Enterprise. The cap is stated as 2 million on one page and 3 million on another, so confirm in the Console."
+    },
+    {
+      "issue": "Lost API keys",
+      "what_to_do": "Regenerate them. That invalidates the old credentials."
+    }
+  ],
+  "agent_can": [
+    "Implement and test the OAuth flow",
+    "Model costs by endpoint",
+    "Add spending guards in code"
+  ],
+  "human_must": [
+    "Sign in, accept the Developer Agreement and create the app",
+    "Pay for credits",
+    "Store the credentials safely"
+  ],
+  "composio": {
+    "managed_oauth": "no",
+    "note": "Composio lists Twitter (TWITTER), the toolkit for X, as bring your own OAuth app: register an OAuth app with the provider and give Composio its client ID and secret. X MCP (X_MCP) is also bring your own.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  },
+  "claims": [
+    {
+      "text": "The X API uses pay-per-usage pricing with credits purchased upfront and no subscriptions.",
+      "status": "verified",
+      "source": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "text": "Getting started: sign in at console.x.com, accept the Developer Agreement, create an app, and save credentials that are shown only once.",
+      "status": "verified",
+      "source": "https://docs.x.com/fundamentals/developer-portal"
+    },
+    {
+      "text": "Creating a post costs $0.015 per request, or $0.200 if it includes a URL.",
+      "status": "verified",
+      "source": "https://docs.x.com/x-api/getting-started/pricing.md",
+      "note": "Prices are subject to change per the docs."
+    },
+    {
+      "text": "Enterprise is the route for volume beyond the pay-per-use post-read cap.",
+      "status": "verified",
+      "source": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "text": "The monthly cap on post reads for pay-per-use plans.",
+      "status": "partial",
+      "source": "https://docs.x.com/x-api/introduction",
+      "note": "The pricing page says 3 million; the API introduction says 2 million. Unresolved."
+    },
+    {
+      "text": "The API supports OAuth 2.0 user authorization.",
+      "status": "unverified",
+      "note": "Not shown in the pages read for this guide. Check X's authentication docs."
+    },
+    {
+      "text": "Composio catalog lists Twitter (TWITTER) as bring your own OAuth app.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Developer Console",
+      "url": "https://docs.x.com/fundamentals/developer-portal"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "title": "X API introduction",
+      "url": "https://docs.x.com/x-api/introduction"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-05",
+    "tested": [
+      "Read X's developer console, pricing and introduction pages (search excerpts).",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [],
+    "unverified": [
+      "Which cap is current (2M vs 3M post reads per month).",
+      "OAuth 2.0 specifics and scopes.",
+      "No app was created (needs an account and payment)."
+    ]
+  },
+  "mode": "library"
+}

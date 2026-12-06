@@ -1,0 +1,195 @@
+{
+  "id": "hubspot",
+  "name": "HubSpot",
+  "website": "https://developers.hubspot.com",
+  "category": "CRM / Marketing",
+  "summary": "Creating a public OAuth app is self-serve and you can start installing it right away, up to 25 customer accounts. The Marketplace listing is the optional gate: HubSpot's team reviews it, promises an initial response within 10 business days, and requires at least three active installs from unaffiliated accounts first.",
+  "difficulty": {
+    "score": 2,
+    "label": "Easy",
+    "why": "You can ship to up to 25 accounts without HubSpot review. The listing review is detailed but predictable."
+  },
+  "tracks": [
+    {
+      "name": "Private distribution / developer test accounts",
+      "who_it_is_for": "Prototyping, or a handful of known customers.",
+      "setup_time": "30-60 minutes",
+      "approval_wait": "None",
+      "approval_wait_basis": "published",
+      "effort": "Low: create app, set redirect URL and scopes, install in test accounts.",
+      "needs_approval": false,
+      "limits_until_approved": "Only allowlisted accounts for private distribution."
+    },
+    {
+      "name": "Unlisted OAuth marketplace app",
+      "who_it_is_for": "Early customers before you apply for a listing.",
+      "setup_time": "1-2 hours plus signing the Acceptable Use Policy",
+      "approval_wait": "None until you list; installs capped at 25 accounts",
+      "approval_wait_basis": "published",
+      "effort": "Low-Medium.",
+      "needs_approval": false,
+      "limits_until_approved": "25 installs (developer test accounts not counted)."
+    },
+    {
+      "name": "Listed on the HubSpot Marketplace",
+      "who_it_is_for": "Apps that want unlimited installs and Marketplace discovery.",
+      "setup_time": "1-2 weeks (listing content, docs, support URLs, install base)",
+      "approval_wait": "Initial review within 10 business days; HubSpot says the whole review and feedback loop should take no more than 60 days after feedback is shared.",
+      "approval_wait_basis": "published",
+      "effort": "Medium-High: at least 3 active unique installs, accurate shared-data table, setup docs, branding rules.",
+      "needs_approval": true,
+      "limits_until_approved": "Unlisted apps stay capped at 25 installs."
+    }
+  ],
+  "requirements": [
+    "A HubSpot developer account.",
+    "OAuth as the app's only authorization method for a listed app.",
+    "Use only scopes you actually need; unused ones must be removed.",
+    "For listing: 3 active installs from unaffiliated production accounts in the last 30 days.",
+    "Live support, terms and privacy URLs; accurate pricing and a Shared data table."
+  ],
+  "steps": [
+    {
+      "title": "Create the app in your developer account and configure OAuth",
+      "who": "human",
+      "detail": "Sign in, create the app, set redirect URL and scopes."
+    },
+    {
+      "title": "Implement authorization-code flow and token refresh",
+      "who": "agent",
+      "detail": "Agent writes and tests the install, callback and refresh logic against a developer test account."
+    },
+    {
+      "title": "Trim scopes to what the app uses",
+      "who": "agent",
+      "detail": "Unused scopes block listing. Agent diffs requested scopes against API calls in your code.",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "track": "Listed"
+    },
+    {
+      "title": "Sign the Acceptable Use Policy to install beyond test accounts",
+      "who": "human",
+      "detail": "Legal acceptance. Until it is signed you can install only in developer test accounts.",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+    },
+    {
+      "title": "Get three real installs, then prepare the listing",
+      "who": "either",
+      "detail": "Agent drafts listing copy, the Shared data table and setup docs. You recruit installs and supply support URLs.",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "track": "Listed"
+    },
+    {
+      "title": "Submit the listing and handle feedback",
+      "who": "human",
+      "detail": "Only one app can be in review at a time; extra submissions are rejected automatically.",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "track": "Listed"
+    }
+  ],
+  "blockers": [
+    {
+      "issue": "Listing reviewer cannot crawl your pages",
+      "what_to_do": "Allowlist the 'HubSpot Crawler' user agent on your site before submitting."
+    },
+    {
+      "issue": "Not enough active installs",
+      "what_to_do": "Installs must come from unaffiliated production accounts with OAuth activity in the last 30 days. Use your 25-install headroom with real customers."
+    },
+    {
+      "issue": "Listing set to Draft only",
+      "what_to_do": "Make listing copy specific to the integration, document every object in your scopes in the Shared data table, and add a support contact."
+    }
+  ],
+  "agent_can": [
+    "Write and test the OAuth flow",
+    "Audit scopes against code",
+    "Draft listing copy, Shared data table and setup docs"
+  ],
+  "human_must": [
+    "Create the app and sign the Acceptable Use Policy",
+    "Bring in the first three real customer installs",
+    "Submit the listing and answer reviewer feedback"
+  ],
+  "composio": {
+    "managed_oauth": "yes",
+    "note": "Composio lists a managed OAuth app for HubSpot (HUBSPOT), so you may not need to register your own app to start. Register your own to show your app name on the consent screen, request custom scopes, or get a separate rate-limit quota; the managed app shares provider rate limits.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+  },
+  "claims": [
+    {
+      "text": "An unlisted OAuth marketplace app can be installed in up to 25 accounts; after listing, unlimited.",
+      "status": "verified",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+    },
+    {
+      "text": "Until the Acceptable Use Policy is signed, installs are limited to developer test accounts.",
+      "status": "verified",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+    },
+    {
+      "text": "A listed app needs at least three active unique installs and must use OAuth as its sole authorization method.",
+      "status": "verified",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
+    },
+    {
+      "text": "Scopes the app does not use must be removed.",
+      "status": "verified",
+      "source": "https://developers.hubspot.com/app-partners/set-up?no_head=1"
+    },
+    {
+      "text": "The listing team completes an initial review within 10 business days of submission.",
+      "status": "verified",
+      "source": "https://developers.hubspot.com/app-partners/set-up?cq_net=g"
+    },
+    {
+      "text": "The whole review and feedback process should take no more than 60 days from when feedback is shared.",
+      "status": "verified",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements?tab=suite"
+    },
+    {
+      "text": "Only one app may be submitted for approval at a time.",
+      "status": "verified",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
+    },
+    {
+      "text": "Composio catalog lists HubSpot (HUBSPOT) under managed OAuth.",
+      "status": "verified",
+      "source": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "sources": [
+    {
+      "title": "App Marketplace listing requirements",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
+    },
+    {
+      "title": "Manage apps in HubSpot",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+    },
+    {
+      "title": "Technology Partner set-up",
+      "url": "https://developers.hubspot.com/app-partners/set-up?no_head=1"
+    },
+    {
+      "title": "Composio: managed OAuth apps catalog",
+      "url": "https://docs.composio.dev/toolkits/managed-auth.md"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-05",
+    "tested": [
+      "Read HubSpot's listing requirements and app-management pages (search excerpts of the live docs).",
+      "Read Composio's managed-OAuth catalog (markdown) on 2026-12-05 for the managed vs bring-your-own status."
+    ],
+    "corrected": [
+      "Two different review numbers exist: 10 business days for the initial review, 60 days for the full feedback loop. The guide shows both instead of one."
+    ],
+    "unverified": [
+      "How long the 3-install threshold takes to reach in practice.",
+      "Which OAuth scopes need extra justification.",
+      "No HubSpot app was registered (needs an account)."
+    ]
+  },
+  "mode": "library"
+}
