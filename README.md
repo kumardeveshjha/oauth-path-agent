@@ -26,7 +26,7 @@ How hard is it to get a provider OAuth app set up and approved? OAuth Path gives
 Python 3.9+. No `pip install` (standard library only).
 
 ```bash
-cp .env.example .env          # put your Google AI Studio key after GEMINI_API_KEY=
+cp .env         # put your Google AI Studio key after GEMINI_API_KEY=
 python server.py              # http://localhost:3000
 
 python agent.py --selftest    # 27 offline checks (fake Gemini + fake docs site), no key needed
@@ -37,7 +37,7 @@ python agent.py "Asana"       # generate one guide from the command line
 python agent.py --validate    # schema + evidence rules over guides/*.json
 ```
 
-Environment variables (all optional except the key): `GEMINI_API_KEY`; `GEMINI_MODEL` writes the guide (comma-separated list is tried in order); `GEMINI_SEARCH_MODEL` runs the Google Search research step (default `gemini-2.5-flash,gemini-2.5-flash-lite`, because search quota differs from plain-call quota); `PORT` (3000); `TRUST_PROXY=1` behind a host so rate limits see real client IPs. Without a key the library still works and live generation shows a clear message.
+Environment variables (all optional except the key): `GEMINI_API_KEY`; `GEMINI_MODEL` writes the guide (comma-separated list is tried in order); `GEMINI_SEARCH_MODEL` runs the Google Search research step (default `gemini-3.6-flash,gemini-3.6-flash`, because search quota differs from plain-call quota); `PORT` (3000); `TRUST_PROXY=1` behind a host so rate limits see real client IPs. Without a key the library still works and live generation shows a clear message.
 
 **Deploy** (Render, Railway, Fly): start command `python server.py`; set the key as a secret. SQLite lives in `data/`; attach a persistent disk or saved generated guides disappear on restart (the library is unaffected).
 
@@ -119,7 +119,7 @@ server.py         routes, SQLite, static hosting, live-generation stream (SSE)
 agent.py          research, probe, write, verify; validation, quality check, doctor, regress, self-test
 guides/*.json     the library
 public/           index.html, app.js, style.css
-.env.example      GEMINI_API_KEY=
+.env     GEMINI_API_KEY=
 ```
 
 API: `GET /api/guides`, `/api/guides/<id>`, `/api/guides/<id>/markdown`, `/api/generate?q=` (server-sent events), `/api/recent`, `/api/health`.
