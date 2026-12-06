@@ -11,13 +11,13 @@ How hard is it to get a provider OAuth app set up and approved? OAuth Path gives
 - **Evidence labels.** Every claim is `verified` (its quote was found word for word in a page the agent fetched), `partial`, or `unverified`. Review timelines are `published`, `estimate`, or `unknown`. Each guide lists what was tested, what was corrected, and what is not verified.
 - **Composio angle.** Each guide says whether Composio already provides a managed OAuth app, read from Composio's published catalog.
 
-## Screenshots 
+## Screenshots  
 ## Home Page
-<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/78e85944-552a-4e1d-8742-182c800aac4f" />
+<img width="800" height="1000" alt="Home Page" src="https://github.com/user-attachments/assets/78e85944-552a-4e1d-8742-182c800aac4f" />
 
 
-## The Generated Developer Doc
-<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/428fece8-8549-49fe-8fbc-68d455cd1271" />
+## The Generated Developer Doc**
+<img width="800" height="1000" alt="Generated Doc" src="https://github.com/user-attachments/assets/428fece8-8549-49fe-8fbc-68d455cd1271" />
 
 
 
