@@ -2,7 +2,7 @@
 
 How hard is it to get a provider OAuth app set up and approved? OAuth Path gives a developer building an AI-agent integration a guide with **difficulty, setup time, approval wait, requirements, blockers, and what an agent can do versus where a human must take over**.
 
-- **Live link:** [PASTE YOUR DEPLOYED URL HERE]
+- **Live link:** https://oauth-path-agent.onrender.com
 
 ## What it does
 
@@ -61,7 +61,7 @@ Humans take over for: signing in, payments, legal acceptance, business or identi
 
 ## Verification log: what was checked, corrected, and not verified
 
-**Live agent runs** (`python agent.py --regress`, 2026-12-06, model `gemini-3.5-flash-lite`):
+**Live agent runs** (`python agent.py --regress`, 2026-12-06, model `gemini-3.6-flash`):
 
 | App | Pages read | Verified / total claims | Tracks | Steps |
 |---|---|---|---|---|
